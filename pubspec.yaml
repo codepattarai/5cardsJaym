@@ -1,0 +1,37 @@
+
+name: five_cards_jay
+description: Scoring and rules app for 5 Cards Jay - a fun game played with packs of cards, perfect for friends and families
+publish_to: "none"
+version: 20.25.1+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  share_plus: ^10.1.4
+  path_provider: ^2.1.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/5-cards-jay-logo-5.png
+
+# ✅ Correct icon config block (use flutter_launcher_icons, not flutter_icons)
+flutter_launcher_icons:
+  android: true
+  ios: true
+  # This must be a FILE under your project root; do not point to a folder.
+  image_path: assets/5-cards-jay-logo-5.png
+
+  # Optional adaptive icon settings for Android 8+
+  # If your PNG already has a transparent background, this will look good.
+  adaptive_icon_background: "#0F1B2A"
+  adaptive_icon_foreground: assets/5-cards-jay-logo-5.png

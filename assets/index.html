@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>5 Cards Jay — Scoring Sheet</title>
+  <style>
+	/* ===================== Theme variables ===================== */
+    :root { --bg:#0c111c; --panel:#0f172a; --panel-2:#131a2f; --text:#e6e8ec; --muted:#9aa2ad; --accent:#5aaef8; --accent-2:#37c49b; --danger:#f87171; --border:#1f2a3a; --gold:#e5a410; --banner-bg:rgba(90,174,248,0.10); --banner-border:rgba(90,174,248,0.35); }
+    html[data-theme="light"] { --bg:#e9edf2; --panel:#ffffff; --panel-2:#f3f6fa; --text:#172033; --muted:#55627a; --accent:#4499c9; --accent-2:#dca307; --danger:#d24a4a; --border:#cfd7e3; --gold:#b9850c; --banner-bg:rgba(68,153,201,0.10); --banner-border:rgba(68,153,201,0.30); }
+    /* ===================== Base ===================== */
+	html,body{background:radial-gradient(1200px 900px at 15% -10%, var(--panel-2) 0%, var(--bg) 55%, var(--bg) 100%); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif; margin:0; padding:0; font-size:18px; line-height:1.6}
+    .container{max-width:1180px;margin:0 auto;padding:22px 16px 90px}
+    /* ===================== Header ===================== */
+	header.app-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo-wrap{position:relative;display:flex;align-items:center;justify-content:center}
+    .logo-img{width:150px;height:150px;object-fit:contain;border-radius:12px;border:1px solid var(--border);background:transparent;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+    .logo-backdrop{position:absolute;inset:0;border-radius:12px;background:#121a26;opacity:0;transition:opacity .2s;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.20)}
+    html[data-theme="light"] .logo-backdrop{opacity:0.20;background: #121a26;border-radius: 12px;box-shadow: inset 0 0 0 1px rgba(0,0,0,0.20);} /* only visible in light mode */
+    h1{margin:0;font-size:clamp(1.7rem,3.2vw,2.2rem)}
+    .header-tools{display:flex;gap:10px;align-items:center}
+    .help-inline,.toggle-btn{border-radius:12px;border:1px solid var(--border);background:var(--panel-2);color:var(--text);padding:8px 12px;cursor:pointer;font-weight:700}
+    .help-inline,.toggle-btn{min-width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem}
+    /* ===================== Cards ===================== */
+	.grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .card{background:linear-gradient(180deg,var(--panel) 0%,var(--panel-2) 100%);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 20px 44px rgba(0,0,0,0.12),inset 0 1px 0 rgba(255,255,255,0.03)}
+    .card h2{font-size:1.35rem;margin:0 0 12px}
+    .card.accent{position:relative}
+    .card.accent::before{content:"";position:absolute;inset:-1px;border-radius:16px;padding:2px;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+    .card.accent *{position:relative;z-index:1}
+    /* ===================== Inputs & Buttons ===================== */
+	.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    input[type=text],input[type=number],select{background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-width:140px;font-size:1rem}
+    input[type=number]{width:120px}
+	input[type=text]{width:120px}
+    label{font-size:1rem;color:var(--muted);display:block;margin-bottom:6px}
+    .btn{border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:1rem;border:1px solid var(--border);color:var(--text);background:linear-gradient(180deg,#1f2937 0%,#111827 100%)}
+    html[data-theme="light"] .btn{background:linear-gradient(180deg,#e9eef7 0%, #dfe6f1 100%)}
+    .btn.primary{background:linear-gradient(180deg,var(--accent) 0%, #0f3ea3 100%);color:#fff}
+    html[data-theme="light"] .btn.primary{background:linear-gradient(180deg,#4499c9 0%, #2a82b8 100%)}
+    .btn.secondary{background:linear-gradient(180deg,var(--panel-2) 0%, var(--panel) 100%)}
+    .btn.danger{background:linear-gradient(180deg,#991b1b 0%,#7f1d1d 100%);color:#fff}
+    /* ===================== Dashboard ===================== */
+	.dash-toolbar{display:flex;justify-content:flex-start;align-items:flex-end;flex-wrap:wrap;gap:12px}
+    .dash-actions{display:flex;gap:10px;align-items:flex-end}
+    .controls-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
+    .control{display:flex;flex-direction:column}
+    /* ===================== Player list ===================== */
+	.list-item{display:flex;align-items:center;justify-content:space-between;padding:6px 0}
+    .list-left{display:flex;align-items:center;gap:10px;min-width:420px}
+    .list-right{display:flex;align-items:center;gap:8px}
+    .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.95rem;border:1px solid rgba(96,165,250,0.30);color:var(--text)}
+    .badge.success{background:rgba(52,211,153,0.12);border-color:rgba(52,211,153,0.35)}
+    .badge.danger{background:rgba(248,113,113,0.12);border-color:rgba(248,113,113,0.35)}
+    .eliminated{color:#fca5a5;font-weight:800}
+    .winner-mini{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;background:rgba(245,158,11,0.12);color:#a16207;border:1px solid rgba(245,158,11,0.35);font-weight:800}
+    .add-align{width:160px}
+    /* ===================== Banner ===================== */
+	.banner{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--banner-bg);border:1px solid var(--banner-border);font-size:1rem}
+    .banner .title{font-weight:800;color:var(--accent)}
+    /* ===================== Table ===================== */
+	.table-wrap{width:100%;overflow-x:auto}
+    table{width:100%;border-collapse:collapse;margin-top:10px;min-width:780px;font-size:1rem}
+    th,td{border:1px solid var(--border);padding:10px 12px;text-align:center}
+    th{background:var(--panel-2);color:var(--text);position:sticky;top:0}
+    tfoot td{font-weight:800;background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.3)}
+    .spacer{height:10px}
+    /* ===================== Modal ===================== */
+	.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;z-index:50}
+    .modal{width:min(900px,96vw);max-height:86vh;overflow-y:auto;background:linear-gradient(180deg,var(--panel-2) 0%, var(--panel) 100%);border:1px solid var(--border);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.25);padding:18px}
+    .modal header{display:flex;align-items:center;justify-content:space-between}
+    .modal h2{margin:0;font-size:1.2rem}
+    .close-btn{background:var(--panel-2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:1rem}
+    @media(max-width:640px){.btn{padding:10px 14px}input[type=number]{width:100px}.container{padding-bottom:60px}table{min-width:680px}.toolbar{justify-content:flex-start}}
+    @media print{.btn,.help-inline,.toggle-btn{display:none}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-wrap">
+          <div class="logo-backdrop" aria-hidden="true"></div>
+          <img id="gameLogo" class="logo-img" src="5-cards-jay-logo-5.png" alt="5 Cards Jay logo" title="5 Cards Jay" />
+        </div>
+        <h1>5 Cards Jay — Scoring Sheet</h1>
+      </div>
+      <div class="header-tools">
+        <button id="themeToggle" class="toggle-btn" title="Toggle light/dark theme">Theme</button>
+        <button id="helpBtn" class="help-inline" title="Rules of game play">Game Rules</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card" id="dashboardBox">
+        <h2>Dashboard</h2>
+        <div class="dash-toolbar">
+          <div class="control add-align">
+            <label for="playerName">Add player</label>
+            <input type="text" id="playerName" placeholder="e.g., Satheesh" />
+          </div>
+          <div class="dash-actions">
+            <button class="btn primary" id="addPlayerBtn" title="Add players (nominal 2 to 18)">Add</button>
+            <button class="btn secondary" id="resetScoresBtn" title="Reset scores (keep players)">Reset Scores</button>
+            <button class="btn danger" id="resetPlayersBtn" title="Remove all players & rounds">Reset Players</button>
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <div id="playerList"></div>
+        <div class="controls-row" id="controlsRow">
+          <div class="control"><label>Open Card (Round 1)</label></div>
+          <div class="control"><label for="starter">Select Starter</label><select id="starter" title="Starter gets first open card"></select></div>
+          <div class="control"><label for="showAllowed">Show threshold</label><input type="number" id="showAllowed" value="13" min="0" max="50" /></div>
+        </div>
+      </section>
+
+      <section class="card accent" id="roundBox">
+        <div class="row" style="justify-content:space-between;align-items:center;">
+          <h2 style="margin:0">New Round</h2>
+        </div>
+        <div class="spacer"></div>
+        <div id="nextOpenBanner" class="banner" style="display:none"><span class="title">Next Open Card →</span><span id="nextOpenName"></span></div>
+        <div class="spacer"></div>
+        <div id="roundForm" class="row"></div>
+        <div class="row" style="margin-top:10px; gap:12px; align-items:flex-end">
+          <div>
+            <label for="shower">Show declared by</label>
+            <select id="shower"></select>
+          </div>
+          <button class="btn primary" id="computeBtn">Compute & Add Round</button>
+          <button class="btn secondary" id="undoBtn">Undo Last Round</button>
+        </div>
+      </section>
+
+      <section class="card" id="scoreBox">
+        <div class="row" style="justify-content:space-between;align-items:center;">
+          <h2 style="margin:0">Scoreboard</h2>
+          <div class="toolbar">
+            <button class="btn secondary" id="exportBtn">Export CSV</button>
+            <button class="btn" id="printBtn">Print</button>
+          </div>
+        </div>
+        <div class="table-wrap" id="scoreboardWrap"><div id="scoreboard"></div></div>
+      </section>
+    </div>
+
+    <footer><p>Tip: Enter each player's hand total, select the Shower, and let the sheet apply the rules. If the deck runs out, shuffle the open discards and continue dealing.</p></footer>
+  </div>
+
+  <!-- Rules Modal (Comprehensive, expanded Setup) -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <header>
+        <h2 id="modalTitle">Game Rules Reference & Help — 5 Cards Jay</h2>
+        <button id="closeModalBtn" class="close-btn" aria-label="Close">Close</button>
+      </header>
+      <div class="spacer"></div>
+
+      <section>
+        <h3>1) Card Values</h3>
+        <ul>
+          <li><strong>Ace</strong> = 1</li>
+          <li><strong>2–10</strong> = face value</li>
+          <li><strong>Jack / Queen / King</strong> = 10</li>
+          <li><strong>Joker</strong> & <strong>Open Joker</strong> = 0</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>2) Setup</h3>
+        <ul>
+          <li>Recommended up to <strong>18 players</strong> (≈6 packs). Seat players clockwise.</li>
+          <li>Choose a <strong>Starter</strong> (Round 1 receives the first open card).</li>
+          <li>Set <strong>Show threshold</strong> (default 13).</li>
+          <li><strong>Dealing:</strong> The <em>player before the Starter</em> deals <strong>5 cards</strong> to each player (clockwise) and then <strong>flips the open card</strong> to the Starter.</li>
+          <li><strong>Joker selection:</strong> The <em>player before the Dealer</em> cuts the pack and draws a random card to designate as the <strong>Joker</strong>. If, for example, the drawn card is <strong>8♠</strong>, then <strong>all 8s</strong> (any suit) count as <strong>0 points</strong> in hand totals for that round.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>3) Turn Mechanics</h3>
+        <ul>
+          <li><strong>Discard</strong> one or more cards (face‑up) to the open discard pile.</li>
+          <li>Then <strong>either</strong> draw from the face‑down deck <strong>or</strong> <strong>pick the previous player's top discard</strong> (the open card).</li>
+          <li>Players arrange hands to minimize totals. Handling of sets/pairs is allowed per common rummy‑style strategy.</li>
+        </ul>
+        <p><em>Deck exhaustion:</em> If the deck runs out, gather the open discard pile, shuffle, and place face‑down to continue.</p>
+      </section>
+
+      <section>
+        <h3>4) Open Card Rotation</h3>
+        <p>At the <strong>start of each round</strong>, the open card recipient rotates clockwise from the Starter. Eliminated players are <strong>skipped</strong>.</p>
+      </section>
+
+      <section>
+        <h3>5) Declaring Show</h3>
+        <ul>
+          <li>Show is allowed only at or below the <strong>threshold</strong> (≤ 13 by default).</li>
+          <li>If <strong>any other player has ≤ Shower's total</strong> → <strong>Wrong Show</strong>. Scores: Shower +25; others 0.</li>
+          <li>Otherwise → <strong>Successful Show</strong>. Scores: Shower 0; others add their hand totals.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>6) Elimination & Winner</h3>
+        <ul>
+          <li>Players are <strong>eliminated at 151+</strong> total points.</li>
+          <li>When only one active player remains, they are the <strong>Winner</strong> (inline on Dashboard; trophy banner with name at the bottom of the Scoreboard).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>7) Tips & Examples</h3>
+        <ul>
+          <li>Picking an open high card (e.g., J=10) is strategic only if it helps you discard pairs/sets later.</li>
+          <li>Track the <strong>Next Open Card →</strong> banner to plan your round start.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Tools</h3>
+        <div class="row" style="margin-top:8px">
+          <button class="btn secondary" id="modalExportBtn">Export CSV</button>
+          <button class="btn" id="modalPrintBtn">Print</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const state = { players: [], rounds: [], threshold: 13, starterName: null, rotationMode: 'skip', nextOpenIndex: null };
+
+    // Elements
+    const playerNameEl = document.getElementById('playerName');
+    const addPlayerBtn = document.getElementById('addPlayerBtn');
+    const resetPlayersBtn = document.getElementById('resetPlayersBtn');
+    const resetScoresBtn = document.getElementById('resetScoresBtn');
+    const playerListEl = document.getElementById('playerList');
+    const roundFormEl = document.getElementById('roundForm');
+    const showerEl = document.getElementById('shower');
+    const showAllowedEl = document.getElementById('showAllowed');
+    const computeBtn = document.getElementById('computeBtn');
+    const undoBtn = document.getElementById('undoBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const printBtn = document.getElementById('printBtn');
+    const scoreboardEl = document.getElementById('scoreboard');
+    const starterEl = document.getElementById('starter');
+    const nextOpenBannerEl = document.getElementById('nextOpenBanner');
+    const nextOpenNameEl = document.getElementById('nextOpenName');
+    const helpBtn = document.getElementById('helpBtn');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalExportBtn = document.getElementById('modalExportBtn');
+    const modalPrintBtn = document.getElementById('modalPrintBtn');
+    const themeToggleBtn = document.getElementById('themeToggle');
+
+    function openModal(){ modalBackdrop.style.display='flex'; document.body.style.overflow='hidden'; }
+    function closeModal(){ modalBackdrop.style.display='none'; document.body.style.overflow=''; }
+
+    function applyTheme(theme){ document.documentElement.setAttribute('data-theme', theme); localStorage.setItem('five_cards_jay_theme', theme); }
+    function toggleTheme(){ const htmlEl = document.documentElement; const current = htmlEl.getAttribute('data-theme'); const next = (current === 'dark') ? 'light' : 'dark'; applyTheme(next); }
+    function initTheme(){ const saved = localStorage.getItem('five_cards_jay_theme'); if(saved){ document.documentElement.setAttribute('data-theme', saved); } }
+
+    // Render players
+    function renderPlayers(){
+      const active = state.players.filter(p => !p.eliminated);
+      const soleWinner = (active.length === 1) ? active[0].name : null;
+      const list = state.players.map((p, idx) => {
+        const statusBadges = [];
+        if (p.eliminated) statusBadges.push('<span class="badge danger">Eliminated</span>');
+        if (soleWinner && p.name === soleWinner) statusBadges.push('<span class="winner-mini" title="Winner">🏆</span>');
+        const status = statusBadges.join(' ');
+        const controls = `<div class="list-right">`+
+          `<button class="btn secondary" onclick="moveUp(${idx})" title="Move up">↑</button>`+
+          `<button class="btn secondary" onclick="moveDown(${idx})" title="Move down">↓</button>`+
+          `<button class="btn secondary" onclick="removePlayer(${idx})" title="Remove">✕</button>`+
+          `</div>`;
+        return `<div class="list-item">`+
+          `<div class="list-left">`+
+            `<span class="badge">#${idx+1}</span>`+
+            `<strong style="min-width:160px;">${escapeHtml(p.name)}</strong>`+
+            `<span class="add-align"></span>`+
+            `<span>Total: <strong>${p.total || 0}</strong></span>`+
+            `${status}`+
+          `</div>`+
+          `${controls}`+
+        `</div>`;
+      }).join('');
+      playerListEl.innerHTML = list || '<p class="muted">No players yet. Add players to begin.</p>';
+      renderRoundForm();
+      renderStarterSelect();
+      renderScoreboard();
+      updateNextOpenBanner();
+    }
+
+    function moveUp(idx){ if(idx<=0) return; const t=state.players[idx-1]; state.players[idx-1]=state.players[idx]; state.players[idx]=t; renderPlayers(); }
+    function moveDown(idx){ if(idx>=state.players.length-1) return; const t=state.players[idx+1]; state.players[idx+1]=state.players[idx]; state.players[idx]=t; renderPlayers(); }
+    function removePlayer(idx){ const removed=state.players.splice(idx,1)[0]; if(removed && state.starterName && removed.name===state.starterName){ state.starterName=null; state.nextOpenIndex=null; } renderPlayers(); }
+
+    function renderStarterSelect(){
+      const options = state.players.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join('');
+      const placeholder = '<option value="none">(select starter)</option>';
+      starterEl.innerHTML = placeholder + options;
+      starterEl.value = state.starterName ? state.starterName : 'none';
+    }
+
+    function setStarter(name){ if(name==='none'){ state.starterName=null; state.nextOpenIndex=null; updateNextOpenBanner(); return; } const exists = state.players.find(p=>p.name===name); if(!exists){ alert('Starter must be an existing player'); return; } state.starterName=name; if(state.rounds.length===0) state.nextOpenIndex = findIndexByName(name); updateNextOpenBanner(); }
+
+    // Build round form with MAX 50 validation
+    function renderRoundForm(){
+      const inputs = state.players.map((p,idx)=>{
+        if(p.eliminated) return '';
+        const eliminatedHint = '';
+        return `
+          <div>
+            <label>${escapeHtml(p.name)} ${eliminatedHint}</label>
+            <input type="number" min="0" max="50" step="1" id="input_${idx}" placeholder="hand total (0–50)" />
+          </div>
+        `;
+      }).join('');
+      roundFormEl.innerHTML = inputs || '<p class="muted">Add players to enter a round.</p>';
+      const showerOptions = state.players.map((p,idx)=> p.eliminated? '' : `<option value="${idx}">${escapeHtml(p.name)}</option>` ).join('');
+      showerEl.innerHTML = `<option value="none">(select)</option>` + showerOptions;
+      // Add live guards: clamp values to [0,50]
+      state.players.forEach((p,idx)=>{
+        const el = document.getElementById(`input_${idx}`);
+        if(el){ el.addEventListener('input', ()=>{ let v = Number(el.value); if(Number.isNaN(v)) v = 0; if(v < 0) v = 0; if(v > 50) v = 50; el.value = v; }); }
+      });
+      updateNextOpenBanner();
+    }
+
+    function computeRound(){
+      if(state.players.length===0) return alert('Add players first');
+      const inputs=[]; const idxMap=[];
+      for(let i=0;i<state.players.length;i++){
+        const p=state.players[i]; if(p.eliminated) continue;
+        const el=document.getElementById(`input_${i}`); if(!el) continue;
+        let val=Number(el.value);
+        if(Number.isNaN(val)) return alert(`Enter a valid non-negative total for ${p.name}`);
+        if(val < 0 || val > 50) return alert(`Hand totals must be between 0 and 50 for ${p.name}`);
+        inputs.push(val); idxMap.push(i);
+      }
+      if(inputs.length===0) return alert('No active players to score');
+      const openToIndex = determineOpenRecipient(); if(openToIndex==null) return alert('Set a starter in Dashboard.');
+      const threshold = Number(showAllowedEl.value||13); state.threshold=threshold;
+      const showerVal = showerEl.value; if(showerVal==='none') return alert('Select who declared the Show');
+      const showerIndex = Number(showerVal); const visibleIdx = idxMap.indexOf(showerIndex); if(visibleIdx===-1) return alert('Selected Shower is eliminated. Pick an active player.');
+      const showerTotal = inputs[visibleIdx]; if(showerTotal>threshold){ if(!confirm(`Shower's total (${showerTotal}) exceeds threshold (${threshold}). Proceed anyway?`)) return; }
+      let wrong=false; for(let j=0;j<inputs.length;j++){ if(j===visibleIdx) continue; if(inputs[j] <= showerTotal){ wrong=true; break; } }
+      const scores = new Array(state.players.length).fill(null);
+      if(wrong){ for(let k=0;k<idxMap.length;k++){ const actual=idxMap[k]; scores[actual] = (k===visibleIdx)?25:0; } pushRound(scores, showerIndex, 'wrong', inputs, threshold, openToIndex); }
+      else { for(let k=0;k<idxMap.length;k++){ const actual=idxMap[k]; scores[actual] = (k===visibleIdx)?0:inputs[k]; } pushRound(scores, showerIndex, 'success', inputs, threshold, openToIndex); }
+      advanceOpenRecipient(openToIndex);
+      for(let i=0;i<state.players.length;i++){ const el=document.getElementById(`input_${i}`); if(el) el.value=''; }
+      updateNextOpenBanner();
+    }
+
+    function pushRound(scores, showerIndex, outcome, inputs, threshold, openToIndex){
+      const roundNo = state.rounds.length+1;
+      state.rounds.push({ round: roundNo, scores: scores.slice(), showerIndex, outcome, inputs: inputs.slice(), threshold, openToIndex });
+      for(let i=0;i<state.players.length;i++){ const s=scores[i]; if(typeof s==='number'){ state.players[i].total = (state.players[i].total||0) + s; if(state.players[i].total>=151) state.players[i].eliminated=true; } }
+      renderPlayers();
+    }
+
+    function determineOpenRecipient(){
+      if(state.players.length===0) return null;
+      if(state.nextOpenIndex==null){ if(!state.starterName) return null; const startIdx=findIndexByName(state.starterName); if(startIdx==null) return null; state.nextOpenIndex=startIdx; }
+      let idx=state.nextOpenIndex; for(let t=0;t<state.players.length;t++){ const candidate=(idx+t)%state.players.length; if(!state.players[candidate].eliminated) return candidate; } return null;
+    }
+
+    function advanceOpenRecipient(currentIdx){ if(currentIdx==null) return; state.nextOpenIndex=(currentIdx+1)%state.players.length; }
+
+    function updateNextOpenBanner(){ const idx=determineOpenRecipient(); if(idx==null){ nextOpenBannerEl.style.display='none'; return; } nextOpenNameEl.textContent=state.players[idx]?.name||''; nextOpenBannerEl.style.display='flex'; }
+
+    function renderScoreboard(){
+      if(state.players.length===0){ scoreboardEl.innerHTML='<p class="muted">No players to show yet.</p>'; return; }
+      let html='<table><thead><tr><th>Round</th>';
+      state.players.forEach(p=>{ html+=`<th>${escapeHtml(p.name)}</th>`; });
+      html+='<th>Show by</th><th>Outcome</th><th>Open Card →</th></tr></thead><tbody>';
+      state.rounds.forEach(r=>{
+        html+=`<tr><td>${r.round}</td>`;
+        for(let i=0;i<state.players.length;i++){ const score=r.scores[i]; html+=`<td>${score===null?'-':score}</td>`; }
+        const showLabel=escapeHtml(state.players[r.showerIndex]?.name||'-');
+        let outcomeBadge=(r.outcome==='success')?'<span class="badge success">Successful</span>':'<span class="badge danger">Wrong Show</span>';
+        const openToName=(r.openToIndex==null)?'-':escapeHtml(state.players[r.openToIndex]?.name||'');
+        html+=`<td>${showLabel}</td><td>${outcomeBadge}</td><td>${openToName}</td></tr>`;
+      });
+      html+='</tbody><tfoot><tr><td>Total</td>';
+      state.players.forEach(p=>{ const cls=p.eliminated?'eliminated':''; html+=`<td class="${cls}">${p.total||0}</td>`; });
+      html+='<td colspan="3"></td></tr></tfoot></table>';
+      const active = state.players.filter(p=>!p.eliminated);
+      if(active.length===1){ const name = escapeHtml(active[0].name); html+=`<p class="winner-mini" style="margin-top:10px" title="Winner">🏆 Winner: ${name}</p>`; }
+      scoreboardEl.innerHTML=html;
+    }
+
+    function undoLastRound(){ if(state.rounds.length===0) return; const last=state.rounds.pop(); for(let i=0;i<state.players.length;i++){ const s=last.scores[i]; if(typeof s==='number'){ state.players[i].total=(state.players[i].total||0)-s; } } state.players.forEach(p=>{ p.eliminated=((p.total||0)>=151); }); if(state.rounds.length===0){ state.nextOpenIndex = state.starterName? findIndexByName(state.starterName):null; } else { const prev=state.rounds[state.rounds.length-1]; const prevOpen=prev.openToIndex; state.nextOpenIndex = (prevOpen!=null)? (prevOpen+1)%state.players.length : state.nextOpenIndex; } renderPlayers(); updateNextOpenBanner(); }
+
+    function exportCSV(){ if(state.players.length===0) return alert('No players to export'); let csv=['Round']; state.players.forEach(p=>csv.push(p.name)); csv.push('ShowBy','Outcome','OpenCardTo'); let lines=[csv.join(',')]; state.rounds.forEach(r=>{ const row=[r.round]; for(let i=0;i<state.players.length;i++){ const score=r.scores[i]; row.push(score===null?'':String(score)); } row.push(state.players[r.showerIndex]?.name||''); row.push(r.outcome); row.push(r.openToIndex==null?'':state.players[r.openToIndex]?.name||''); lines.push(row.join(',')); }); const totals=['TOTAL']; state.players.forEach(p=>totals.push(String(p.total||0))); totals.push('','',''); lines.push(totals.join(',')); const blob=new Blob([lines.join('\n')],{type:'text/csv'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='5-cards-jay-score.csv'; a.click(); URL.revokeObjectURL(url); }
+
+    function printSheet(){ window.print(); }
+
+    function addPlayer(){ const name=playerNameEl.value.trim(); if(!name) return alert('Enter a player name'); if(state.players.find(p=>p.name.toLowerCase()===name.toLowerCase())) return alert('Duplicate name'); if(state.players.length>=18) return alert('Maximum players reached (18).'); state.players.push({ name, total: 0, eliminated: false }); playerNameEl.value=''; renderPlayers(); }
+
+    function resetPlayers(){ if(!confirm('Remove ALL players and rounds?')) return; state.players=[]; state.rounds=[]; state.threshold=13; state.starterName=null; state.rotationMode='skip'; state.nextOpenIndex=null; renderPlayers(); renderStarterSelect(); scoreboardEl.innerHTML='<p class="muted">Add players to begin.</p>'; updateNextOpenBanner(); }
+    function resetScores(){ if(!confirm('Reset scores for ALL players (keep seating & names)?')) return; state.rounds=[]; state.players.forEach(p=>{ p.total=0; p.eliminated=false; }); state.nextOpenIndex = state.starterName? findIndexByName(state.starterName):null; renderPlayers(); updateNextOpenBanner(); }
+
+    function escapeHtml(str){ return String(str).replace(/[&<>\"]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s])); }
+    function findIndexByName(name){ const idx=state.players.findIndex(p=>p.name===name); return (idx>=0)? idx : null; }
+
+    // Events
+    addPlayerBtn.addEventListener('click', addPlayer);
+    resetPlayersBtn.addEventListener('click', resetPlayers);
+    resetScoresBtn.addEventListener('click', resetScores);
+    computeBtn.addEventListener('click', computeRound);
+    undoBtn.addEventListener('click', undoLastRound);
+    exportBtn.addEventListener('click', exportCSV);
+    printBtn.addEventListener('click', printSheet);
+    starterEl.addEventListener('change', (e)=> setStarter(e.target.value));
+
+    helpBtn.addEventListener('click', openModal);
+    closeModalBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e)=>{ if(e.target===modalBackdrop) closeModal(); });
+    modalExportBtn.addEventListener('click', exportCSV);
+    modalPrintBtn.addEventListener('click', printSheet);
+    themeToggleBtn.addEventListener('click', toggleTheme);
+
+    // Init
+    initTheme();
+    renderPlayers();
+  </script>
+</body>
+</html>
